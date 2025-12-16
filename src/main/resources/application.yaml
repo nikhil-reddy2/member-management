@@ -1,0 +1,31 @@
+spring:
+  application:
+    name: member-management
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/memberdb
+    username: member_user
+    password: member_pass
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        format_sql: true
+        show_sql: true
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+  cache:
+    type: simple
+
+server:
+  port: 8080
+
+jwt:
+  secret: "this-is-a-very-secret-key-change-it-in-real-apps-1234567890"
+  expiration-ms: 3600000  # 1 hour in milliseconds
